@@ -15,7 +15,7 @@ export const skillCategories = [
       { label: 'Git', icon: 'git', size: 18 },
       { label: 'GitHub', icon: 'github' },
       { label: 'Rider', icon: 'rider', size: 16 },
-      { label: 'Visual Studio', icon: 'visualstudio', size: 22 },
+      { label: 'VS / VS Code', icon: 'visualstudio', size: 22 },
       { label: 'Agile / Scrum', icon: 'kanban' },
     ],
   },
