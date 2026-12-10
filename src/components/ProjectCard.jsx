@@ -56,11 +56,16 @@ function ProjectCard({ project, staggerIndex = 0 }) {
   }
 
   return (
-    <Link
+    // Wrapper owns the scroll fade-in so it doesn't clash with the card's own
+    // hover transition (two transition shorthands on one element = last wins)
+    <div
       ref={cardRef}
-      to={`/progetti/${project.slug}`}
-      className={`card fade-in-section ${isVisible ? 'is-visible' : ''}`}
+      className={`card-reveal fade-in-section ${isVisible ? 'is-visible' : ''}`}
       style={{ '--stagger-index': staggerIndex }}
+    >
+    <Link
+      to={`/progetti/${project.slug}`}
+      className="card"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
@@ -95,6 +100,7 @@ function ProjectCard({ project, staggerIndex = 0 }) {
         </div>
       </div>
     </Link>
+    </div>
   )
 }
 

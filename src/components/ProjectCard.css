@@ -1,3 +1,8 @@
+/* Scroll fade-in wrapper; grid so the card keeps stretching to the row height */
+.card-reveal {
+  display: grid;
+}
+
 .card {
   background: var(--bg-card);
   border: 0.5px solid var(--border-default);
