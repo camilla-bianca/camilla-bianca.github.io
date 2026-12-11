@@ -70,7 +70,7 @@ function ProjectCard({ project, staggerIndex = 0 }) {
       onMouseLeave={handleMouseLeave}
     >
       <div className="card-media">
-        <img src={project.cover} alt={project.title} className="card-image" />
+        <img src={project.cover} alt={project.title} className="card-image" loading="lazy" decoding="async" />
         <video
           ref={videoRef}
           className="card-hover-preview"

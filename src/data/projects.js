@@ -3,6 +3,7 @@
 // engine: 'unity' | 'unreal'
 // origin: 'company' | 'personal' | 'course' | 'game-jam'
 // hero.type: 'image' | 'video' | 'embed' | 'youtube'
+// hero.poster: image shown before play (not used by type 'image', which uses hero.src)
 // externalLink.type: 'steam' | 'itch' | 'website'
 
 export const projects = [
@@ -17,8 +18,8 @@ export const projects = [
     platform: 'PC\u00A0\u00A0·\u00A0\u00A0Console',
     platforms: ['pc', 'ps5', 'xbox', 'switch'],
     externalLink: { type: 'steam', url: 'https://store.steampowered.com/app/4669670/Curse_of_the_Crimson_Stag/' },
-    hero: { type: 'youtube', videoId: 'PL7cK2nvVZI' },
-    cover: '/images/covers/tcs.jpg',
+    hero: { type: 'youtube', videoId: 'PL7cK2nvVZI', poster: '/images/projects/tcs/cover.jpg' },
+    cover: '/images/projects/tcs/cover.jpg',
     preview: '/videos/previews/preview-tcs.mp4',
     gallery: [
       '/images/projects/tcs/img-1.jpg',
@@ -40,8 +41,8 @@ export const projects = [
     platform: 'Mobile',
     platforms: ['ios', 'android'],
     externalLink: { type: 'website', url: 'https://www.miniclip.com/games/golf-battle' },
-    hero: { type: 'youtube', videoId: 'iU-9jAWHeig' },
-    cover: '/images/covers/gb.jpg',
+    hero: { type: 'youtube', videoId: 'iU-9jAWHeig', poster: '/images/projects/gb/hero.jpg' },
+    cover: '/images/projects/gb/cover.jpg',
     preview: '/videos/previews/preview-gb.mp4',
     gallery: [
       '/images/projects/gb/img-1.jpg',
@@ -62,8 +63,8 @@ export const projects = [
     platform: 'PC',
     platforms: ['pc'],
     externalLink: { type: 'steam', url: 'https://store.steampowered.com/app/3919440/Project_ReMind/' },
-    hero: { type: 'youtube', videoId: 'amHyGmdQ1NM' },
-    cover: '/images/covers/pr.jpg',
+    hero: { type: 'youtube', videoId: 'amHyGmdQ1NM', poster: '/images/projects/pr/hero.jpg' },
+    cover: '/images/projects/pr/cover.jpg',
     preview: '/videos/previews/preview-pr.mp4',
     gallery: [
       '/images/projects/pr/img-1.jpg',
@@ -93,8 +94,8 @@ export const projects = [
     platform: 'PC',
     platforms: ['pc'],
     externalLink: { type: 'itch', url: 'https://camilla-bianca.itch.io/call-of-ilaria' },
-    hero: { type: 'youtube', videoId: '-Ze_h8uSDOo' },
-    cover: '/images/covers/coi.jpg',
+    hero: { type: 'youtube', videoId: '-Ze_h8uSDOo', poster: '/images/projects/coi/hero.jpg' },
+    cover: '/images/projects/coi/cover.jpg',
     preview: '/videos/previews/preview-coi.mp4',
     gallery: [
       '/images/projects/coi/img-1.jpg',
@@ -119,8 +120,8 @@ export const projects = [
     platform: 'PC',
     platforms: ['pc'],
     externalLink: { type: 'itch', url: 'https://daniele-fasano.itch.io/timetorest' },
-    hero: { type: 'image', src: '/images/covers/ttr.jpg' },
-    cover: '/images/covers/ttr.jpg',
+    hero: { type: 'image', src: '/images/projects/ttr/hero.jpg' },
+    cover: '/images/projects/ttr/cover.jpg',
     preview: '/videos/previews/preview-ttr.mp4',
     gallery: [
       '/images/projects/ttr/img-1.jpg',
@@ -143,8 +144,8 @@ export const projects = [
     platform: 'PC',
     platforms: ['pc'],
     externalLink: { type: 'itch', url: 'https://camilla-bianca.itch.io/bosque' },
-    hero: { type: 'youtube', videoId: 'JFvAPJgv0ZI' },
-    cover: '/images/covers/bosque.jpg',
+    hero: { type: 'youtube', videoId: 'JFvAPJgv0ZI', poster: '/images/projects/bosque/hero.jpg' },
+    cover: '/images/projects/bosque/cover.jpg',
     preview: '/videos/previews/preview-bosque.mp4',
     gallery: [
       '/images/projects/bosque/img-1.jpg',
@@ -165,8 +166,8 @@ export const projects = [
     platform: 'PC',
     platforms: ['pc'],
     externalLink: { type: 'itch', url: 'https://camilla-bianca.itch.io/astrofox' },
-    hero: { type: 'youtube', videoId: 'aKSP9HECTCU' },
-    cover: '/images/covers/af.jpg',
+    hero: { type: 'youtube', videoId: 'aKSP9HECTCU', poster: '/images/projects/af/hero.jpg' },
+    cover: '/images/projects/af/cover.jpg',
     preview: '/videos/previews/preview-af.mp4',
     gallery: [
       '/images/projects/af/img-1.jpg',
@@ -194,8 +195,8 @@ export const projects = [
     platform: 'PC',
     platforms: ['pc'],
     externalLink: { type: 'itch', url: 'https://camilla-bianca.itch.io/games-bond' },
-    hero: { type: 'youtube', videoId: 'BvZ9ox9Xo5I' },
-    cover: '/images/covers/gbnd.jpg',
+    hero: { type: 'youtube', videoId: 'BvZ9ox9Xo5I', poster: '/images/projects/gbnd/hero.jpg' },
+    cover: '/images/projects/gbnd/cover.jpg',
     preview: '/videos/previews/preview-gbnd.mp4',
     gallery: [
       '/images/projects/gbnd/img-1.jpg',
@@ -221,8 +222,8 @@ export const projects = [
     platform: 'PC',
     platforms: ['pc'],
     externalLink: { type: 'itch', url: 'https://camilla-bianca.itch.io/cubethon' },
-    hero: { type: 'embed', src: 'https://itch.io/embed-upload/6894832?color=232323', width: 960, height: 640, visibleHeight: 590 },
-    cover: '/images/covers/ct.jpg',
+    hero: { type: 'embed', src: 'https://itch.io/embed-upload/6894832?color=232323', width: 960, height: 640, visibleHeight: 590, poster: '/images/projects/ct/hero.jpg' },
+    cover: '/images/projects/ct/cover.jpg',
     preview: '/videos/previews/preview-ct.mp4',
     gallery: [
       '/images/projects/ct/img-1.jpg',
@@ -243,8 +244,8 @@ export const projects = [
     platform: 'PC',
     platforms: ['pc'],
     externalLink: { type: 'itch', url: 'https://camilla-bianca.itch.io/space-debris-3d' },
-    hero: { type: 'embed', src: 'https://itch.io/embed-upload/6651420?color=232323', width: 960, height: 640, visibleHeight: 590 },
-    cover: '/images/covers/sd3.jpg',
+    hero: { type: 'embed', src: 'https://itch.io/embed-upload/6651420?color=232323', width: 960, height: 640, visibleHeight: 590, poster: '/images/projects/sd3/hero.jpg' },
+    cover: '/images/projects/sd3/cover.jpg',
     preview: '/videos/previews/preview-sd3.mp4',
     gallery: [
       '/images/projects/sd3/img-1.jpg',
@@ -265,8 +266,8 @@ export const projects = [
     platform: 'PC',
     platforms: ['pc'],
     externalLink: { type: 'itch', url: 'https://camilla-bianca.itch.io/space-debris-2' },
-    hero: { type: 'embed', src: 'https://itch.io/embed-upload/5800334?color=232323', width: 960, height: 640, visibleHeight: 590 },
-    cover: '/images/covers/sd2.jpg',
+    hero: { type: 'embed', src: 'https://itch.io/embed-upload/5800334?color=232323', width: 960, height: 640, visibleHeight: 590, poster: '/images/projects/sd2/hero.jpg' },
+    cover: '/images/projects/sd2/cover.jpg',
     preview: '/videos/previews/preview-sd2.mp4',
     gallery: [
       '/images/projects/sd2/img-1.jpg',
@@ -288,8 +289,8 @@ export const projects = [
     platform: 'PC',
     platforms: ['pc'],
     externalLink: { type: 'itch', url: 'https://camilla-bianca.itch.io/space-debris' },
-    hero: { type: 'embed', src: 'https://itch.io/embed-upload/5475631?color=232323', width: 960, height: 640, visibleHeight: 590 },
-    cover: '/images/covers/sd1.jpg',
+    hero: { type: 'embed', src: 'https://itch.io/embed-upload/5475631?color=232323', width: 960, height: 640, visibleHeight: 590, poster: '/images/projects/sd1/hero.jpg' },
+    cover: '/images/projects/sd1/cover.jpg',
     preview: '/videos/previews/preview-sd1.mp4',
     gallery: [
       '/images/projects/sd1/img-1.jpg',
@@ -355,11 +356,11 @@ export const engineLabels = {
     externalLink: { type: 'itch', url: 'https://itch.io/URL' },
     // externalLink: { type: 'steam', url: 'https://store.steampowered.com/URL' },
     // externalLink: { type: 'website', url: 'https://www.URL.com' },
-    hero: { type: 'youtube', videoId: 'PL7cK2nvVZI' },
+    hero: { type: 'youtube', videoId: 'PL7cK2nvVZI', poster: '/images/projects/XX/hero.jpg' }, // poster: 1672x941, shown before play
     // hero: { type: 'embed', src: 'https://itch.io/embed-upload/5475631?color=232323', width: 960, height: 640, visibleHeight: 590  },
-    // hero: { type: 'image', src: '/images/projects/curse-of-the-crimson-stag/img-1.jpg' },
+    // hero: { type: 'image', src: '/images/projects/XX/hero.jpg' },
     // hero: { type: 'video', src: '/videos/video-hero.mp4' },
-    cover: '/images/projects/curse-of-the-crimson-stag/img-1.jpg', // home cover
+    cover: '/images/projects/XX/cover.jpg', // home card, 800x450
     preview: '/videos/video-hero.mp4', // video shown in the home on hover
     gallery: [
       '/images/projects/curse-of-the-crimson-stag/img-1.jpg',

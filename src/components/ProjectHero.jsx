@@ -46,13 +46,13 @@ function EmbedHero({ hero, title }) {
   )
 }
 
-function EmbedFallback({ project }) {
+function EmbedFallback({ hero, project }) {
   const { t } = useTranslation()
 
   return (
     <div
       className="embed-fallback"
-      style={{ backgroundImage: `url(${project.cover})` }}
+      style={{ backgroundImage: `url(${hero.poster})` }}
     >
       <div className="embed-fallback-overlay">
         <p>{t('projectHero.desktopOnly')}</p>
@@ -96,10 +96,10 @@ function ClickToPlayOverlay({ cover, badgeIcon, children }) {
   )
 }
 
-function EmbedClickToPlay({ hero, title, project }) {
+function EmbedClickToPlay({ hero, title }) {
   return (
     <ClickToPlayOverlay
-      cover={project.cover}
+      cover={hero.poster}
       badgeIcon={gameBadgeIcon}
     >
       <EmbedHero hero={hero} title={title} />
@@ -107,10 +107,10 @@ function EmbedClickToPlay({ hero, title, project }) {
   )
 }
 
-function VideoClickToPlay({ hero, title, project }) {
+function VideoClickToPlay({ hero, title }) {
   return (
     <ClickToPlayOverlay
-      cover={project.cover}
+      cover={hero.poster}
       badgeIcon={videoBadgeIcon}
     >
       <video
@@ -125,9 +125,9 @@ function VideoClickToPlay({ hero, title, project }) {
   )
 }
 
-function YoutubeHero({ hero, title, project }) {
+function YoutubeHero({ hero, title }) {
   return (
-    <ClickToPlayOverlay cover={project.cover} badgeIcon={videoBadgeIcon}>
+    <ClickToPlayOverlay cover={hero.poster} badgeIcon={videoBadgeIcon}>
       <iframe
         className="youtube-iframe"
         src={`https://www.youtube.com/embed/${hero.videoId}?autoplay=1`}
@@ -141,22 +141,23 @@ function YoutubeHero({ hero, title, project }) {
 
 function ProjectHero({ hero, title, project, isMobile }) {
   if (hero.type === 'embed' && isMobile) {
-    return <EmbedFallback project={project} />
+    return <EmbedFallback hero={hero} project={project} />
   }
 
   if (hero.type === 'video') {
-    return <VideoClickToPlay key={project.slug} hero={hero} title={title} project={project} />
+    return <VideoClickToPlay key={project.slug} hero={hero} title={title} />
   }
 
   if (hero.type === 'embed') {
-    return <EmbedClickToPlay key={project.slug} hero={hero} title={title} project={project} />
+    return <EmbedClickToPlay key={project.slug} hero={hero} title={title} />
   }
 
   if (hero.type === 'youtube') {
-    return <YoutubeHero key={project.slug} hero={hero} title={title} project={project} />
+    return <YoutubeHero key={project.slug} hero={hero} title={title} />
   }
 
-  return <img key={project.slug} src={hero.src} alt={title} />
+  // main content of the page: load it early, not lazily
+  return <img key={project.slug} src={hero.src} alt={title} fetchPriority="high" decoding="async" />
 }
 
 export default ProjectHero

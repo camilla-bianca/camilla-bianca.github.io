@@ -1,6 +1,6 @@
 // Generates resized gallery images for every project folder.
 //
-// Input:  public/images/projects/<slug>/img-N.jpg   (originals, never modified)
+// Input:  public/images/projects/<slug>/img-N.jpg   (originals, never modified; cover.jpg and hero.jpg are ignored)
 // Output: public/images/projects/<slug>/thumb/img-N.jpg      (grid thumbnails)
 //         public/images/projects/<slug>/lightbox/img-N.jpg   (lightbox view)
 //
@@ -37,8 +37,8 @@ async function needsUpdate(src, out) {
 async function processProject(slug) {
   const dir = path.join(PROJECTS_DIR, slug)
   const entries = await readdir(dir, { withFileTypes: true })
-  // only top-level image files: the thumb/ and lightbox/ subfolders are skipped
-  const files = entries.filter((e) => e.isFile() && /\.(jpe?g|png)$/i.test(e.name))
+  // only gallery originals (img-N): skips cover/hero and the thumb/ and lightbox/ subfolders
+  const files = entries.filter((e) => e.isFile() && /^img-\d+\.(jpe?g|png)$/i.test(e.name))
 
   for (const { dir: variant } of VARIANTS) {
     await mkdir(path.join(dir, variant), { recursive: true })
