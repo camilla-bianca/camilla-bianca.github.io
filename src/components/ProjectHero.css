@@ -64,6 +64,53 @@
   display: none;
 }
 
+/* Glass sheen on the poster, same streak as the project cards: a thin diagonal
+   reflection (top-right to bottom-left) that passes under the play button.
+   Same timing in and out on hover. */
+.embed-click-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: linear-gradient(
+    225deg,
+    transparent 46.5%,
+    rgb(255 255 255 / 0.09) 46.5%,
+    rgb(255 255 255 / 0.09) 48%,
+    transparent 48%
+  );
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  background-position: 0% 100%;
+  transition: background-position 1.4s cubic-bezier(0.35, 0.55, 0.25, 1);
+}
+
+@media (hover: hover) {
+  .embed-click-overlay:hover::after {
+    background-position: 100% 0%;
+  }
+}
+
+@keyframes hero-sheen {
+  from { background-position: 0% 100%; }
+  to { background-position: 100% 0%; }
+}
+
+/* touch: a single pass shortly after the poster appears */
+@media (hover: none) {
+  .embed-click-overlay::after {
+    transition: none;
+    animation: hero-sheen 1.4s cubic-bezier(0.35, 0.55, 0.25, 1) 0.6s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embed-click-overlay::after {
+    display: none;
+  }
+}
+
 .play-button {
   position: absolute;
   top: 50%;
