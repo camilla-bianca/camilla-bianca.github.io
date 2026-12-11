@@ -19,6 +19,76 @@
   transform: translateY(-4px);
 }
 
+/* Glass sheen: a diagonal reflection (top-right to bottom-left) on the card
+   surface (::after) plus a glint running along its border (::before).
+   Same gradient geometry and timing on both, so they share one diagonal. */
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  background-position: 0% 100%;
+  /* no delay and same timing on enter and leave, so the return is identical */
+  transition: background-position 1.4s cubic-bezier(0.35, 0.55, 0.25, 1);
+}
+
+/* single thin streak */
+.card::after {
+  background-image: linear-gradient(
+    225deg,
+    transparent 46.5%,
+    rgb(255 255 255 / 0.09) 46.5%,
+    rgb(255 255 255 / 0.09) 48%,
+    transparent 48%
+  );
+}
+
+/* Border glint: the gradient is only visible in a 1px ring (mask trick) */
+.card::before {
+  z-index: 1;
+  padding: 1px;
+  background-image: linear-gradient(
+    225deg,
+    transparent 42%,
+    rgb(255 255 255 / 0.5) 49%,
+    transparent 56%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.card:focus-visible::before,
+.card:focus-visible::after {
+  background-position: 100% 0%;
+}
+
+@media (hover: hover) {
+  .card:hover::before,
+  .card:hover::after {
+    background-position: 100% 0%;
+  }
+}
+
+/* Scroll-driven version for touch: the border glint travels along the card
+   while it moves through the viewport (progress follows the scroll position) */
+@keyframes card-sheen {
+  from { background-position: 0% 100%; }
+  to { background-position: 100% 0%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before,
+  .card::after {
+    display: none;
+  }
+}
+
 .card-media {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -148,4 +218,14 @@
     transition: transform 0.1s ease, border-color 0.1s ease;
   }
   .card:active .card-title { color: #fff; transition: none; }
+
+  /* single sheen pass (streak + border glint) when the card is revealed
+     (is-visible comes from useInView on the wrapper); the delay follows
+     the fade-in stagger */
+  .card-reveal.is-visible .card::before,
+  .card-reveal.is-visible .card::after {
+    transition: none;
+    animation: card-sheen 1.4s cubic-bezier(0.35, 0.55, 0.25, 1) both;
+    animation-delay: calc(var(--stagger-index, 0) * 80ms + 350ms);
+  }
 }
