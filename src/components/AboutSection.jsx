@@ -42,7 +42,7 @@ function TimelineItem({ item, index }) {
             href={item.companyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="timeline-company company-link"
+            className="timeline-company company-link link-accent"
             aria-label={t('about.companySiteAria', { name: item.company })}
           >
             <span>{item.company}</span>
