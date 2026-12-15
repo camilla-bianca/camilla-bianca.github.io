@@ -157,7 +157,12 @@ function ProjectHero({ hero, title, project, isMobile }) {
   }
 
   // main content of the page: load it early, not lazily
-  return <img key={project.slug} src={hero.src} alt={title} fetchPriority="high" decoding="async" />
+  // wrapper only exists to host the sheen pseudo-element (img can't have ::after)
+  return (
+    <div key={project.slug} className="hero-image">
+      <img src={hero.src} alt={title} fetchPriority="high" decoding="async" />
+    </div>
+  )
 }
 
 export default ProjectHero
