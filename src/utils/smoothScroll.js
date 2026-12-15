@@ -60,9 +60,13 @@ export function scrollToSection(id, onDone) {
   const el = document.getElementById(id)
   if (!el) return false
 
-  const header = document.querySelector('.header')
+  // Solo la barra: l'header è fixed e il menu aperto non deve contare nell'offset
+  const header = document.querySelector('.header-inner') || document.querySelector('.header')
   const headerHeight = header ? header.offsetHeight : 0
-  const targetY = el.offsetTop - headerHeight
+  // +1: offsetTop e offsetHeight sono arrotondati ma l'header ha un bordo da 0.5px,
+  // quindi senza sovrapposizione resta una fessura sub-pixel in cui si vede la
+  // sezione precedente (es. il bordo del video dell'hero).
+  const targetY = el.offsetTop - headerHeight + 1
 
   if (isMobileViewport()) {
     window.scrollTo(0, targetY)

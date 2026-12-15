@@ -1,9 +1,25 @@
+/* position: fixed (e non sticky): su iOS Safari lo sticky viene riposizionato con un
+   frame di ritardo dopo un salto di scroll e l'header "lampeggia". Il posto che
+   occupava nel flusso lo tiene .header-spacer. */
 .header {
   border-bottom: 0.5px solid var(--border-default);
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 10;
   background: var(--bg-page);
+}
+
+/* Altezza di riserva finché JS non misura la barra reale (73px = mobile, come in ProjectDetail.css) */
+.header-spacer {
+  height: 66px;
+}
+
+@media (max-width: 640px) {
+  .header-spacer {
+    height: 73px;
+  }
 }
 
 .header-inner {
@@ -54,7 +70,7 @@
   left: 0;
   bottom: -1px;
   width: 100%;
-  height: 1.5px;
+  height: 2px;
   background: var(--accent-primary);
   transform: scaleX(0);
   transform-origin: left;
@@ -94,23 +110,66 @@
 
 .mobile-menu.open {
   display: flex;
+  /* ora il menu si sovrappone alla pagina: se non ci sta (telefono in orizzontale) scorre */
+  max-height: calc(100dvh - var(--header-h, 73px));
+  overflow-y: auto;
 }
 
 .mobile-menu a {
   padding: 14px 28px;
-  color: var(--text-primary);
+  color: var(--accent-primary);
   text-decoration: none;
   font-size: 15px;
   border-top: 0.5px solid var(--border-default);
   transition: color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.mobile-menu a:hover {
-  color: var(--accent-primary);
-}
-
+/* Link attivo (sezione corrente): bianco, come nella navbar desktop */
 .mobile-menu a.active {
-  color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+/* Etichetta con sottolineatura che segue la larghezza del testo, non della riga */
+.mobile-link-label {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+
+.mobile-link-label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+/* Touch: nessuna animazione, solo un feedback di colore durante il tap */
+@media (hover: none) {
+  .mobile-menu a:active {
+    color: var(--text-primary);
+    transition: none;
+  }
+}
+
+/* Dispositivi con mouse (finestra stretta su pc): stesso hover della navbar */
+@media (hover: hover) {
+  .mobile-menu a:hover,
+  .mobile-menu a:focus-visible {
+    color: var(--text-primary);
+  }
+
+  .mobile-menu a:hover .mobile-link-label::after,
+  .mobile-menu a:focus-visible .mobile-link-label::after,
+  .mobile-menu a.active .mobile-link-label::after {
+    transform: scaleX(1);
+  }
 }
 
 .mobile-menu .lang-switch {

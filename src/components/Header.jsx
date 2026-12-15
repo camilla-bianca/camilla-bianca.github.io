@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { scrollToSection } from '../utils/smoothScroll'
 import LangSwitch from './LangSwitch'
@@ -16,10 +16,26 @@ const NAV_ITEMS = [
 
 function Header() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
 
   const isClickScrolling = useRef(false)
+
+  // Altezza della sola barra (senza il menu a panino aperto): serve al blocco
+  // "spacer" che prende il posto dell'header, ora position: fixed.
+  const innerRef = useRef(null)
+  const [barHeight, setBarHeight] = useState(null)
+
+  useLayoutEffect(() => {
+    const el = innerRef.current
+    if (!el) return
+    const measure = () => setBarHeight(el.getBoundingClientRect().height)
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,7 +48,7 @@ function Header() {
         return
       }
 
-      const header = document.querySelector('.header')
+      const header = document.querySelector('.header-inner')
       const headerHeight = header ? header.offsetHeight : 0
       const triggerPoint = scrollY + headerHeight + 1
       let current = SECTIONS[0]
@@ -68,10 +84,20 @@ function Header() {
     })
   }
 
+  // Già in home: il Link a "/" non fa nulla, quindi si torna in cima come con "Home"
+  const handleLogoClick = (e) => {
+    if (pathname !== '/') return
+    handleNavClick('hero', e)
+  }
+
   return (
-    <header className="header">
-      <div className="header-inner">
-        <Link to="/" className="logo underline-hover">Camilla Bianca</Link>
+    <>
+    <header
+      className="header"
+      style={barHeight ? { '--header-h': `${barHeight}px` } : undefined}
+    >
+      <div className="header-inner" ref={innerRef}>
+        <Link to="/" className="logo underline-hover" onClick={handleLogoClick}>Camilla Bianca</Link>
 
         <nav className="nav">
           {NAV_ITEMS.map(({ id, labelKey }) => (
@@ -115,12 +141,14 @@ function Header() {
             className={linkClass(id)}
             onClick={(e) => handleNavClick(id, e)}
           >
-            {t(`header.nav.${labelKey}`)}
+            <span className="mobile-link-label">{t(`header.nav.${labelKey}`)}</span>
           </a>
         ))}
         <LangSwitch />
       </div>
     </header>
+    <div className="header-spacer" style={barHeight ? { height: barHeight } : undefined} aria-hidden="true" />
+    </>
   )
 }
 
