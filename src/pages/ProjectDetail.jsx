@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { getProjectBySlug, getAdjacentProjects, getFourthField, engineLabels } from '../data/projects'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useInView } from '../hooks/useInView'
+import { useElementHeight } from '../hooks/useElementHeight'
 import { LuLayoutGrid, LuMonitor, LuChevronLeft, LuChevronRight } from 'react-icons/lu'
 import { PiArrowUpRightBold } from 'react-icons/pi'
 import { SiApple, SiAndroid } from 'react-icons/si'
@@ -95,6 +96,7 @@ function ProjectDetail() {
   }, [lightboxIndex, project?.gallery?.length])
 
   const isMobile = useMediaQuery('(max-width: 640px)')
+  const [headerInnerRef, headerHeight] = useElementHeight()
 
   if (!project) {
     return (
@@ -182,7 +184,7 @@ function ProjectDetail() {
   return (
     <div key={project.slug}>
       <header className="project-detail-header">
-        <div className="project-detail-header-inner">
+        <div className="project-detail-header-inner" ref={headerInnerRef}>
           <Link to="/" className="project-detail-logo underline-hover">Camilla Bianca</Link>
           <div className="header-right">
             <Link to="/#projects" className="back-link underline-hover">
@@ -194,6 +196,11 @@ function ProjectDetail() {
           </div>
         </div>
       </header>
+      <div
+        className="project-detail-header-spacer"
+        style={headerHeight ? { height: headerHeight } : undefined}
+        aria-hidden="true"
+      />
 
       <div className="project-detail-wrap">
         <div

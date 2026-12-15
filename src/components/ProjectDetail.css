@@ -1,9 +1,18 @@
+/* position: fixed (non sticky) come l'header della home: su iOS lo sticky può
+   "lampeggiare". Il posto nel flusso lo tiene .project-detail-header-spacer. */
 .project-detail-header {
   border-bottom: 0.5px solid var(--border-default);
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 10;
   background: var(--bg-page);
+}
+
+/* Altezza di riserva finché JS non misura la barra reale */
+.project-detail-header-spacer {
+  height: 66px;
 }
 
 .project-detail-header-inner {
@@ -26,6 +35,7 @@
 
   /* match the home header height (its hamburger button is taller than the lang switch) */
   .project-detail-header-inner { min-height: 73px; }
+  .project-detail-header-spacer { height: 73px; }
 }
 
 .back-link {
