@@ -1,9 +1,15 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { SiUnity, SiUnrealengine } from 'react-icons/si'
 import { engineLabels } from '../data/projects'
 import { useInView } from '../hooks/useInView'
 import './ProjectCard.css'
+
+const engineIcons = {
+  unity: SiUnity,
+  unreal: SiUnrealengine,
+}
 
 const originIcons = {
   company: (
@@ -99,6 +105,19 @@ function ProjectCard({ project, staggerIndex = 0, peek = false, onPeekClick }) {
           <div className="card-footer-row">
             <span className="card-platform">{project.platform}</span>
             <span className={`engine-badge ${project.engine}`}>{engineLabels[project.engine]}</span>
+            {(() => {
+              const EngineIcon = engineIcons[project.engine]
+              return (
+                <span
+                  className={`card-engine ${project.engine}`}
+                  role="img"
+                  aria-label={engineLabels[project.engine]}
+                  title={engineLabels[project.engine]}
+                >
+                  <EngineIcon aria-hidden="true" />
+                </span>
+              )
+            })()}
           </div>
         </div>
       </div>

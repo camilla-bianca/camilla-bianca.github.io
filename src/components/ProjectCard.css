@@ -237,6 +237,34 @@
   white-space: nowrap;
 }
 
+/* Engine: text badge on desktop, logo on mobile (the badge is too wide for the
+   2-column grid and squeezes the platform label). 640px = grid breakpoint in
+   ProjectsSection.css. */
+.card-engine {
+  display: none;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.card-engine svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card-engine.unity { color: var(--engine-unity); }
+.card-engine.unreal { color: var(--engine-unreal); }
+
+/* data has a single nbsp around the dot; widen it back on desktop */
+@media (min-width: 641px) {
+  .card-platform { word-spacing: 0.25em; }
+}
+
+@media (max-width: 640px) {
+  .card-footer-row .engine-badge { display: none; }
+  .card-engine { display: inline-flex; }
+}
+
 @media (hover: none) {
   .card { -webkit-tap-highlight-color: transparent; }
 
