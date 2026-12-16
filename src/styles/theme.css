@@ -70,9 +70,11 @@
   color: var(--accent-primary);
 }
 
-.btn-primary:active,
-.btn-secondary:active {
-  transform: scale(0.98);
+@media (hover: none) {
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
 }
 
 /* Roll text (all buttons): on hover the text exits upwards and its copy rises
