@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { SiUnity, SiUnrealengine } from 'react-icons/si'
+import { TbBriefcase, TbUser, TbSchool, TbBolt } from 'react-icons/tb'
 import { engineLabels } from '../data/projects'
 import { useInView } from '../hooks/useInView'
 import './ProjectCard.css'
@@ -12,31 +13,10 @@ const engineIcons = {
 }
 
 const originIcons = {
-  company: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" />
-      <path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" />
-      <path d="M12 12l0 .01" />
-      <path d="M3 13a20 20 0 0 0 18 0" />
-    </svg>
-  ),
-  personal: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 21v-1a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v1" />
-    </svg>
-  ),
-  course: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" />
-      <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" />
-    </svg>
-  ),
-  'game-jam': (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" />
-    </svg>
-  ),
+  company: TbBriefcase,
+  personal: TbUser,
+  course: TbSchool,
+  'game-jam': TbBolt,
 }
 
 function ProjectCard({ project, staggerIndex = 0, peek = false, onPeekClick }) {
@@ -94,7 +74,10 @@ function ProjectCard({ project, staggerIndex = 0, peek = false, onPeekClick }) {
             <span className="card-title">{project.title}</span>
           </div>
           <div className="card-origin">
-            {originIcons[project.origin]}
+            {(() => {
+              const OriginIcon = originIcons[project.origin]
+              return <OriginIcon aria-hidden="true" />
+            })()}
             <div className="card-origin-text">
               {/* company/entity name if present, otherwise the role (e.g. Solo Developer) */}
               {project.company
