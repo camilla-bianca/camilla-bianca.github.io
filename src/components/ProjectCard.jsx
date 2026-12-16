@@ -33,7 +33,7 @@ const originIcons = {
   ),
 }
 
-function ProjectCard({ project, staggerIndex = 0 }) {
+function ProjectCard({ project, staggerIndex = 0, peek = false, onPeekClick }) {
   const { t } = useTranslation()
   const videoRef = useRef(null)
   const [previewLoaded, setPreviewLoaded] = useState(false)
@@ -60,12 +60,13 @@ function ProjectCard({ project, staggerIndex = 0 }) {
     // hover transition (two transition shorthands on one element = last wins)
     <div
       ref={cardRef}
-      className={`card-reveal fade-in-section ${isVisible ? 'is-visible' : ''}`}
+      className={`card-reveal fade-in-section ${isVisible ? 'is-visible' : ''} ${peek ? 'is-peek' : ''}`}
       style={{ '--stagger-index': staggerIndex }}
     >
     <Link
       to={`/progetti/${project.slug}`}
       className="card"
+      inert={peek}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
@@ -81,25 +82,29 @@ function ProjectCard({ project, staggerIndex = 0 }) {
         />
       </div>
 
-      <div className="card-body">
-        <div className="card-title-row">
-          <span className="card-title">{project.title}</span>
-        </div>
-        <div className="card-origin">
-          {originIcons[project.origin]}
-          <div className="card-origin-text">
-            {/* company/entity name if present, otherwise the role (e.g. Solo Developer) */}
-            {project.company
-              ? <div className="card-origin-company">{project.company}</div>
-              : <div>{t(`projects.items.${project.slug}.role`)}</div>}
+      <div className="card-body-clip">
+        <div className="card-body">
+          <div className="card-title-row">
+            <span className="card-title">{project.title}</span>
           </div>
-        </div>
-        <div className="card-footer-row">
-          <span className="card-platform">{project.platform}</span>
-          <span className={`engine-badge ${project.engine}`}>{engineLabels[project.engine]}</span>
+          <div className="card-origin">
+            {originIcons[project.origin]}
+            <div className="card-origin-text">
+              {/* company/entity name if present, otherwise the role (e.g. Solo Developer) */}
+              {project.company
+                ? <div className="card-origin-company">{project.company}</div>
+                : <div>{t(`projects.items.${project.slug}.role`)}</div>}
+            </div>
+          </div>
+          <div className="card-footer-row">
+            <span className="card-platform">{project.platform}</span>
+            <span className={`engine-badge ${project.engine}`}>{engineLabels[project.engine]}</span>
+          </div>
         </div>
       </div>
     </Link>
+    {/* Peeking card: the whole strip acts as "show all" (the toggle button stays the accessible path) */}
+    {peek && <div className="card-peek-hit" onClick={onPeekClick} aria-hidden="true" />}
     </div>
   )
 }

@@ -30,6 +30,89 @@
   }
 }
 
+.project-grid-wrap {
+  position: relative;
+}
+
+/* Peek (collapsed): the second row shows only the image strip of each card.
+   Dropping .is-peek on expand runs the transitions from ProjectCard.css */
+.project-grid .card-reveal.is-peek .card-media {
+  /* about 33% of the card width, never below 80px */
+  height: max(80px, 33cqw);
+}
+
+/* The whole body collapses, padding included */
+.project-grid .card-reveal.is-peek .card-body-clip {
+  grid-template-rows: 0fr;
+}
+
+.project-grid .card-reveal.is-peek .card-body {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Fade over each peeking card: a pseudo-element of the card wrapper, so it
+   takes part in the wrapper's entrance fade-in and always matches the strip
+   height. rgba(35, 35, 35, 0) is --bg-page at 0 alpha (plain "transparent"
+   can show a grey fringe in Safari). */
+.project-grid .card-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  /* eased (smoothstep) ramp instead of a linear one: no visible start/end edge */
+  background: linear-gradient(
+    to bottom,
+    rgba(35, 35, 35, 0) 0%,
+    rgba(35, 35, 35, 0.03) 10%,
+    rgba(35, 35, 35, 0.1) 20%,
+    rgba(35, 35, 35, 0.22) 30%,
+    rgba(35, 35, 35, 0.35) 40%,
+    rgba(35, 35, 35, 0.5) 50%,
+    rgba(35, 35, 35, 0.65) 60%,
+    rgba(35, 35, 35, 0.78) 70%,
+    rgba(35, 35, 35, 0.9) 80%,
+    rgba(35, 35, 35, 0.97) 90%,
+    var(--bg-page) 100%
+  );
+}
+
+.project-grid .card-reveal.is-peek::after {
+  opacity: 1;
+}
+
+/* Desktop hover on a peeking card (its link is inert, so .card:hover never
+   fires): same lift and glass sheen as a normal card, a lighter fade, and the
+   "show all" icon nudges down to link strip and button */
+@media (hover: hover) {
+  .project-grid .card-reveal.is-peek:hover .card {
+    transform: translateY(-4px);
+  }
+
+  .project-grid .card-reveal.is-peek:hover .card::before,
+  .project-grid .card-reveal.is-peek:hover .card::after {
+    background-position: 100% 0%;
+  }
+
+  .project-grid .card-reveal.is-peek:hover::after {
+    opacity: 0.45;
+  }
+
+  .projects-inner:has(.card-reveal.is-peek:hover) .toggle-icon {
+    color: #fff;
+    transform: rotate(0deg) translateY(3px);
+  }
+}
+
+.project-toggle-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
 .toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -46,19 +129,12 @@
   transition: transform 0.25s ease, color 0.2s ease;
 }
 
-.toggle-icon.open {
-  transform: rotate(180deg) translateY(0);
-}
-
 @media (hover: hover) {
   .toggle-btn:hover .toggle-icon {
     color: #fff;
     transform: rotate(0deg) translateY(3px);
   }
 
-  .toggle-btn:hover .toggle-icon.open {
-    transform: rotate(180deg) translateY(3px);
-  }
 }
 
 .toggle-btn:focus-visible .toggle-icon,
@@ -67,13 +143,14 @@
   transform: rotate(0deg) translateY(3px);
 }
 
-.toggle-btn:focus-visible .toggle-icon.open,
-.toggle-btn:active .toggle-icon.open {
-  transform: rotate(180deg) translateY(3px);
+@media (prefers-reduced-motion: reduce) {
+  .toggle-icon {
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .toggle-icon {
+  .project-grid .card-reveal::after {
     transition: none;
   }
 }

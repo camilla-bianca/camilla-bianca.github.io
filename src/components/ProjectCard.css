@@ -1,6 +1,9 @@
 /* Scroll fade-in wrapper; grid so the card keeps stretching to the row height */
 .card-reveal {
+  position: relative;
   display: grid;
+  /* cqw below = % of this wrapper's width (the card width) */
+  container-type: inline-size;
 }
 
 .card {
@@ -87,13 +90,23 @@
   .card::after {
     display: none;
   }
+
+  .card-media,
+  .card-body-clip,
+  .card-body {
+    transition: none;
+  }
 }
 
 .card-media {
   position: relative;
-  aspect-ratio: 16 / 9;
-  height: auto;
+  /* Explicit height instead of aspect-ratio + max-height: Safari shrinks the
+     width in that combination. 56.25cqw = 16:9 of the card width; the peek
+     animates this height. */
+  height: 56.25cqw;
   overflow: hidden;
+  transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger-index, 0) * 60ms);
 }
 
 .card-image,
@@ -114,11 +127,33 @@
   opacity: 1;
 }
 
+/* Collapsible wrapper (grid 1fr -> 0fr animates to/from auto height).
+   Peek state is driven by [inert] on .card-reveal, see ProjectsSection.css */
+/* Click target over a peeking card (the card itself is inert) */
+.card-peek-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-body-clip {
+  display: grid;
+  grid-template-rows: 1fr;
+  flex: 1;
+  transition: grid-template-rows 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger-index, 0) * 60ms);
+}
+
 .card-body {
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  transition: padding 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger-index, 0) * 60ms);
 }
 
 .card-title-row {
@@ -222,10 +257,16 @@
   /* single sheen pass (streak + border glint) when the card is revealed
      (is-visible comes from useInView on the wrapper); the delay follows
      the fade-in stagger */
-  .card-reveal.is-visible .card::before,
-  .card-reveal.is-visible .card::after {
+  /* not while peeking: the pass starts when the card is expanded */
+  .card-reveal.is-visible:not(.is-peek) .card::before,
+  .card-reveal.is-visible:not(.is-peek) .card::after {
     transition: none;
     animation: card-sheen 1.4s cubic-bezier(0.35, 0.55, 0.25, 1) both;
     animation-delay: calc(var(--stagger-index, 0) * 80ms + 350ms);
+  }
+
+  .card-reveal.is-peek .card::before,
+  .card-reveal.is-peek .card::after {
+    transition: none;
   }
 }

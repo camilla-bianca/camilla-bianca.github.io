@@ -21,6 +21,28 @@ function isMobileViewport() {
 
 let currentAnimation = 0
 
+// While an animation runs, manual scrolling is blocked: otherwise each frame's
+// scrollTo fights the wheel/keys and the page flickers
+const SCROLL_KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']
+
+function blockScrollInput(e) {
+  if (e.type === 'keydown' && !SCROLL_KEYS.includes(e.key)) return
+  e.preventDefault()
+}
+
+function lockScrollInput() {
+  // passive: false, or preventDefault is ignored on wheel/touchmove
+  window.addEventListener('wheel', blockScrollInput, { passive: false })
+  window.addEventListener('touchmove', blockScrollInput, { passive: false })
+  window.addEventListener('keydown', blockScrollInput)
+}
+
+function unlockScrollInput() {
+  window.removeEventListener('wheel', blockScrollInput)
+  window.removeEventListener('touchmove', blockScrollInput)
+  window.removeEventListener('keydown', blockScrollInput)
+}
+
 // Animates scroll to targetY with easing. onDone fires when the animation
 // actually finishes (never if it was replaced by a newer animation).
 export function animatedScrollTo(targetY, duration = SCROLL_DURATION, onDone) {
@@ -34,9 +56,11 @@ export function animatedScrollTo(targetY, duration = SCROLL_DURATION, onDone) {
     return
   }
 
+  lockScrollInput()
   const startTime = performance.now()
 
   function step(now) {
+    // Replaced by a newer animation: it owns the lock now
     if (id !== currentAnimation) return
 
     const elapsed = now - startTime
@@ -47,6 +71,7 @@ export function animatedScrollTo(targetY, duration = SCROLL_DURATION, onDone) {
     if (progress < 1) {
       requestAnimationFrame(step)
     } else {
+      unlockScrollInput()
       onDone?.()
     }
   }
