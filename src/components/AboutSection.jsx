@@ -1,6 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next'
 import { PiArrowUpRightBold } from 'react-icons/pi'
-import { stats, workExperience, education } from '../data/experience'
+import { getStats, workExperience, education } from '../data/experience'
 import { engineLabels } from '../data/projects'
 import { useInView } from '../hooks/useInView'
 import SkillsSection from './SkillsSection'
@@ -68,7 +68,8 @@ function TimelineList({ items }) {
 }
 
 function AboutSection() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const stats = getStats(i18n.language)
   const [introRef, isIntroVisible] = useInView()
 
   return (

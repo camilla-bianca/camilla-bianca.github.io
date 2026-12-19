@@ -131,7 +131,7 @@
       "one-o-one-games": {
         "role": "Game Programmer",
         "period": "May 2026 → present",
-        "description": "Developing gameplay systems, UI and tech animation from scratch. Reverse-engineering existing systems to support new feature development."
+        "description": "Building gameplay mechanics, UI and game systems from scratch. Reverse-engineering existing codebases and Blueprints to support the development of new features."
       },
       "miniclip": {
         "role": "Game Programmer",
@@ -141,7 +141,7 @@
       "red-hog-studio": {
         "role": "Game Programmer",
         "period": "Dec 2023 → May 2024",
-        "description": "Developing gameplay systems, features and UI, with cinematics built in Sequencer. Producing technical documentation to support the team."
+        "description": "Developing gameplay systems and UI. Creating cinematics in Sequencer. Producing technical documentation to support the team."
       },
       "leonardo": {
         "role": "Functional Analyst",
@@ -150,7 +150,7 @@
       },
       "cluster-reply": {
         "role": "Microsoft CRM Consultant",
-        "period": "May 2020 → Sep 2021",
+        "period": "Apr 2020 → Sep 2021",
         "description": "Developing custom front-end/back-end logic (C# and JavaScript) on CRM platforms (Microsoft Dynamics 365 and Power Automate)."
       },
       "its-game-dev": {

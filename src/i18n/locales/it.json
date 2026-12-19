@@ -131,17 +131,17 @@
       "one-o-one-games": {
         "role": "Game Programmer",
         "period": "Mag 2026 → oggi",
-        "description": "Sviluppo di sistemi di gameplay, UI e tech animation da zero. Reverse engineering di sistemi esistenti a supporto dello sviluppo di nuove feature."
+        "description": "Sviluppo da zero di meccaniche di gameplay, UI e sistemi di gioco. Reverse engineering di codebase e Blueprint esistenti a supporto dello sviluppo di nuove feature."
       },
       "miniclip": {
         "role": "Game Programmer",
         "period": "Set 2024 → Mag 2026",
-        "description": "Implementazione di meccaniche di gameplay e UI, sviluppo di live feature e test automatizzati. Ottimizzazione delle performance per piattaforme mobile."
+        "description": "Implementazione di sistemi di gameplay e UI, sviluppo di live feature e test automatizzati. Ottimizzazione delle performance per piattaforme mobile."
       },
       "red-hog-studio": {
         "role": "Game Programmer",
         "period": "Dic 2023 → Mag 2024",
-        "description": "Sviluppo di sistemi di gameplay, feature e UI, con cinematiche realizzate in Sequencer. Realizzazione di documentazione tecnica a supporto del team."
+        "description": "Sviluppo di sistemi di gameplay e UI. Creazione di cinematiche in Sequencer. Realizzazione di documentazione tecnica a supporto del team."
       },
       "leonardo": {
         "role": "Analista funzionale",
@@ -150,7 +150,7 @@
       },
       "cluster-reply": {
         "role": "Consulente Microsoft CRM",
-        "period": "Mag 2020 → Set 2021",
+        "period": "Apr 2020 → Set 2021",
         "description": "Sviluppo logica custom front-end/back-end (C# e JavaScript) su piattaforme CRM (Microsoft Dynamics 365 e Power Automate)."
       },
       "its-game-dev": {
