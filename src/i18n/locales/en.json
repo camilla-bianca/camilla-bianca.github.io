@@ -93,6 +93,7 @@
     }
   },
   "projectDetail": {
+    "projectNavLabel": "Other projects",
     "labels": {
       "stack": "TECH STACK",
       "platforms": "PLATFORMS",

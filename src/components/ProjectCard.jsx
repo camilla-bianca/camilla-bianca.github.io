@@ -57,7 +57,8 @@ function ProjectCard({ project, staggerIndex = 0, peek = false, onPeekClick }) {
       onMouseLeave={handleMouseLeave}
     >
       <div className="card-media">
-        <img src={project.cover} alt={project.title} className="card-image" loading="lazy" decoding="async" />
+        {/* alt="": the card link already reads the title, a second copy would be announced twice */}
+        <img src={project.cover} alt="" className="card-image" loading="lazy" decoding="async" />
         <video
           ref={videoRef}
           className="card-hover-preview"
@@ -71,7 +72,7 @@ function ProjectCard({ project, staggerIndex = 0, peek = false, onPeekClick }) {
       <div className="card-body-clip">
         <div className="card-body">
           <div className="card-title-row">
-            <span className="card-title">{project.title}</span>
+            <h3 className="card-title">{project.title}</h3>
           </div>
           <div className="card-origin">
             {(() => {

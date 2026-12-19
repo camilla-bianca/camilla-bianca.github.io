@@ -45,7 +45,7 @@ function ProjectsSection() {
           ref={titleRef}
           className={`section-title-row fade-in-section ${isTitleVisible ? 'is-visible' : ''}`}
         >
-          <span className="section-title">{t('projects.sectionTitle')}</span>
+          <h2 className="section-title">{t('projects.sectionTitle')}</h2>
         </div>
 
         <div className="project-grid-wrap">

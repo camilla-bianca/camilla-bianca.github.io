@@ -93,6 +93,7 @@
     }
   },
   "projectDetail": {
+    "projectNavLabel": "Altri progetti",
     "labels": {
       "stack": "TECNOLOGIE",
       "platforms": "PIATTAFORME",

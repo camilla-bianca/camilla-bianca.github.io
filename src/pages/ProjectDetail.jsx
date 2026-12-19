@@ -19,12 +19,12 @@ import LangSwitch from '../components/LangSwitch'
 import '../components/ProjectDetail.css'
 
 const platformIconMap = {
-  pc: { Icon: LuMonitor, size: 18 },
-  ps5: { Icon: BsPlaystation, size: 18 },
-  xbox: { Icon: BsXbox },
-  switch: { Icon: BsNintendoSwitch },
-  ios: { Icon: SiApple, size: 18 },
-  android: { Icon: SiAndroid, size: 18 },
+  pc: { Icon: LuMonitor, size: 18, label: 'PC' },
+  ps5: { Icon: BsPlaystation, size: 18, label: 'PlayStation 5' },
+  xbox: { Icon: BsXbox, label: 'Xbox' },
+  switch: { Icon: BsNintendoSwitch, label: 'Nintendo Switch' },
+  ios: { Icon: SiApple, size: 18, label: 'iOS' },
+  android: { Icon: SiAndroid, size: 18, label: 'Android' },
 }
 
 const MAX_ZOOM = 2
@@ -40,23 +40,17 @@ function GalleryItem({ image, index, alt, onClick }) {
   const [ref, isVisible] = useInView()
 
   return (
-    <div
+    // A real <button>: Enter, Space and focus come from the browser; its name is the img alt
+    <button
       ref={ref}
+      type="button"
       className={`gallery-item fade-in-section ${isVisible ? 'is-visible' : ''}`}
       style={{ '--stagger-index': index % 3 }}
-      role="button"
-      tabIndex={0}
       onClick={onClick}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          onClick()
-        }
-      }}
     >
       <img src={galleryVariant(image, 'thumb')} alt={alt} loading="lazy" decoding="async" />
       <div className="gallery-item-scrim" />
-    </div>
+    </button>
   )
 }
 
@@ -424,7 +418,7 @@ function ProjectDetail() {
           <Link to="/" className="project-detail-logo underline-hover">Camilla Bianca</Link>
           <div className="header-right">
             <Link to="/#projects" className="back-link underline-hover">
-              <LuLayoutGrid />
+              <LuLayoutGrid aria-hidden="true" />
               {/* short label on mobile, same key as the home nav item */}
               <span>{t(isMobile ? 'header.nav.projects' : 'projectDetail.backToProjects')}</span>
             </Link>
@@ -438,7 +432,7 @@ function ProjectDetail() {
         aria-hidden="true"
       />
 
-      <div className="project-detail-wrap">
+      <main className="project-detail-wrap">
         <div
           className="project-hero"
           style={
@@ -471,37 +465,38 @@ function ProjectDetail() {
               {renderHighlights(t(`projects.items.${project.slug}.description`))}
             </p>
 
-            <div className="metadata-row">
+            <dl className="metadata-row">
               <div>
-                <div className="metadata-label">{t('projectDetail.labels.stack')}</div>
-                <div className="metadata-value">{project.stack}</div>
+                <dt className="metadata-label">{t('projectDetail.labels.stack')}</dt>
+                <dd className="metadata-value">{project.stack}</dd>
               </div>
               <div>
-                <div className="metadata-label">{t('projectDetail.labels.platforms')}</div>
+                <dt className="metadata-label">{t('projectDetail.labels.platforms')}</dt>
                 {project.platforms?.length > 0 && (
-                  <div className="platform-icons">
+                  <dd className="platform-icons">
                     {project.platforms.map((key) => {
                       const entry = platformIconMap[key]
                       if (!entry) return null
-                      const { Icon, size } = entry
+                      const { Icon, size, label } = entry
                       return (
                         <Icon
                           key={key}
-                          title={key}
+                          title={label}
+                          aria-label={label}
                           style={size ? { width: size, height: size } : undefined}
                         />
                       )
                     })}
-                  </div>
+                  </dd>
                 )}
               </div>
               <div>
-                <div className="metadata-label">{t('projectDetail.labels.period')}</div>
-                <div className="metadata-value">{t(`projects.items.${project.slug}.duration`)}</div>
+                <dt className="metadata-label">{t('projectDetail.labels.period')}</dt>
+                <dd className="metadata-value">{t(`projects.items.${project.slug}.duration`)}</dd>
               </div>
               <div>
-                <div className="metadata-label">{t(`projectDetail.labels.${fourthField.labelKey}`)}</div>
-                <div className="metadata-value">
+                <dt className="metadata-label">{t(`projectDetail.labels.${fourthField.labelKey}`)}</dt>
+                <dd className="metadata-value">
                   {fourthField.url ? (
                     <a
                       href={fourthField.url}
@@ -515,9 +510,9 @@ function ProjectDetail() {
                   ) : (
                     fourthValue
                   )}
-                </div>
+                </dd>
               </div>
-            </div>
+            </dl>
           </div>
 
           <div className="gallery">
@@ -547,7 +542,7 @@ function ProjectDetail() {
             </RollButton>
           </div>
         </div>
-      </div>
+      </main>
 
       <ProjectNav previous={previous} next={next} />
 
@@ -587,7 +582,7 @@ function ProjectDetail() {
           >
             <div className="lightbox-track" style={trackStyle}>
               {project.gallery.map((image, i) => (
-                <div className="lightbox-slide" key={i}>
+                <div className="lightbox-slide" key={i} aria-hidden={i !== lightboxIndex}>
                   {/* only current and adjacent slides load their image */}
                   {Math.abs(i - lightboxIndex) <= 1 && (
                     <img

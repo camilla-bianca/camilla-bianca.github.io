@@ -79,7 +79,7 @@ function AboutSection() {
           ref={introRef}
           className={`about-intro-block fade-in-section ${isIntroVisible ? 'is-visible' : ''}`}
         >
-          <span className="section-title">{t('about.title')}</span>
+          <h2 className="section-title">{t('about.title')}</h2>
           <p className="intro">
             <Trans
               i18nKey="about.introText"

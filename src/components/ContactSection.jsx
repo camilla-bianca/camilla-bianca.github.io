@@ -14,7 +14,7 @@ function ContactSection() {
       className={`contact-section fade-in-section ${isVisible ? 'is-visible' : ''}`}
       id="contact"
     >
-      <span className="section-title">{t('contact.title')}</span>
+      <h2 className="section-title">{t('contact.title')}</h2>
       <p className="contact-intro">
         <Trans
           i18nKey="contact.introText"

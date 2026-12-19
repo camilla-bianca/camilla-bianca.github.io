@@ -87,11 +87,11 @@ function ClickToPlayOverlay({ cover, badgeIcon, children }) {
       />
       <div className="embed-click-scrim" />
       <button className="play-button" aria-label={t('projectHero.play')}>
-        <svg viewBox="0 0 24 24">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
           <polygon points="9,6 9,18 18,12" />
         </svg>
       </button>
-      {badgeIcon && <div className="type-badge">{badgeIcon}</div>}
+      {badgeIcon && <div className="type-badge" aria-hidden="true">{badgeIcon}</div>}
     </div>
   )
 }

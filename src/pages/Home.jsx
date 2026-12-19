@@ -9,10 +9,12 @@ function Home() {
   return (
     <div>
       <Header />
-      <Hero />
-      <ProjectsSection />
-      <AboutSection />
-      <ContactSection />
+      <main>
+        <Hero />
+        <ProjectsSection />
+        <AboutSection />
+        <ContactSection />
+      </main>
       <Footer />
     </div>
   )

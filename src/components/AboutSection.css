@@ -8,10 +8,6 @@
   padding: 48px 28px 36px;
 }
 
-.about-section .section-title {
-  padding-top: 22px;
-}
-
 .about-section p.intro {
   font-size: 15px;
   color: var(--text-secondary);

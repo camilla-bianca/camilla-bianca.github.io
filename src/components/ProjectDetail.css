@@ -153,6 +153,7 @@
 }
 
 .metadata-row {
+  margin-top: 0;
   display: grid;
   grid-template-columns: repeat(4, auto);
   justify-content: space-between;
@@ -168,6 +169,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 16px;
   }
+}
+
+.metadata-row dd {
+  margin-inline-start: 0; /* browsers indent <dd> by 40px */
 }
 
 .metadata-label {
@@ -194,6 +199,14 @@
 }
 
 .gallery-item {
+  /* <button> reset */
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
   height: 110px;
   border-radius: 6px;
   cursor: pointer;

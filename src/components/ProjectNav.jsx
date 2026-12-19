@@ -7,7 +7,7 @@ function ProjectNav({ previous, next }) {
   const { t } = useTranslation()
 
   return (
-    <div className="project-nav-fixed">
+    <nav className="project-nav-fixed" aria-label={t('projectDetail.projectNavLabel')}>
       <div className="project-nav-fixed-inner">
         {previous ? (
           <Link to={`/projects/${previous.slug}`} className="nav-link prev link-accent">
@@ -28,7 +28,7 @@ function ProjectNav({ previous, next }) {
           </Link>
         )}
       </div>
-    </div>
+    </nav>
   )
 }
 
