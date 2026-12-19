@@ -20,12 +20,6 @@
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%, black 75%, transparent 100%);
 }
 
-.hero-bg-fallback {
-  background-size: cover;
-  background-position: center 20%;
-  background-repeat: no-repeat;
-}
-
 @media (max-width: 640px) {
   .hero-bg {
     mask-image: none;
@@ -93,4 +87,40 @@
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+.hero-video-toggle {
+  position: absolute;
+  top: 8px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;   /* the touch area stays 44x44, only the icon is visible */
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease;
+}
+
+.hero-video-toggle svg {
+  width: 22px;
+  height: 22px;
+  /* keeps the icon readable over bright frames of the video */
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.6));
+}
+
+.hero-video-toggle:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (hover: hover) {
+  .hero-video-toggle:hover {
+    color: var(--accent-primary);
+  }
 }

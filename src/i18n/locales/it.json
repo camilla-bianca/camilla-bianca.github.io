@@ -16,7 +16,9 @@
     "title": "Adoro i videogiochi,<br></br>perciò li costruisco.",
     "subtitle": "Dall'IT al Game Development: ho trasformato<br></br>quello che sapevo fare in quello che volevo fare.",
     "ctaContact": "Contattami",
-    "ctaLatest": "Gioco più recente"
+    "ctaLatest": "Gioco più recente",
+    "pauseVideo": "Metti in pausa il video di sfondo",
+    "playVideo": "Riproduci il video di sfondo"
   },
   "projects": {
     "sectionTitle": "Progetti",

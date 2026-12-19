@@ -16,7 +16,9 @@
     "title": "I love video games,<br></br>so I build them.",
     "subtitle": "From IT to Game Development: I turned<br></br>what I could do into what I wanted to do.",
     "ctaContact": "Get in touch",
-    "ctaLatest": "Latest game"
+    "ctaLatest": "Latest game",
+    "pauseVideo": "Pause background video",
+    "playVideo": "Play background video"
   },
   "projects": {
     "sectionTitle": "Projects",
