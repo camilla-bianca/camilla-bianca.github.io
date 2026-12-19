@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -39,9 +39,17 @@ function GalleryItem({ image, index, alt, onClick }) {
       ref={ref}
       className={`gallery-item fade-in-section ${isVisible ? 'is-visible' : ''}`}
       style={{ '--stagger-index': index % 3 }}
+      role="button"
+      tabIndex={0}
       onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onClick()
+        }
+      }}
     >
-      <img src={galleryVariant(image, 'thumb')} alt={alt} />
+      <img src={galleryVariant(image, 'thumb')} alt={alt} loading="lazy" decoding="async" />
       <div className="gallery-item-scrim" />
     </div>
   )
@@ -60,6 +68,7 @@ function ProjectDetail() {
   const [ctaRef, isCtaVisible] = useInView()
 
   const isLightboxOpen = lightboxIndex !== null
+  const lightboxRef = useRef(null)
 
   useEffect(() => {
     if (isLightboxOpen) {
@@ -82,6 +91,14 @@ function ProjectDetail() {
       document.body.style.top = ''
       document.body.style.width = ''
     }
+  }, [isLightboxOpen])
+
+  // move focus into the lightbox on open, give it back on close
+  useEffect(() => {
+    if (!isLightboxOpen) return
+    const previouslyFocused = document.activeElement
+    lightboxRef.current?.focus()
+    return () => previouslyFocused?.focus?.({ preventScroll: true })
   }, [isLightboxOpen])
 
   useEffect(() => {
@@ -121,6 +138,23 @@ function ProjectDetail() {
       sessionStorage.setItem(key, 'true')
     }
     setLightboxIndex(i)
+  }
+
+  // keep Tab inside the lightbox: prev -> next -> close -> prev
+  const handleLightboxKeyDown = (e) => {
+    if (e.key !== 'Tab') return
+    const buttons = e.currentTarget.querySelectorAll('button')
+    if (!buttons.length) return
+    const first = buttons[0]
+    const last = buttons[buttons.length - 1]
+    const active = document.activeElement
+    if (e.shiftKey && (active === first || active === e.currentTarget)) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault()
+      first.focus()
+    }
   }
 
   const goToPrevImage = (e) => {
@@ -316,12 +350,24 @@ function ProjectDetail() {
       <ProjectNav previous={previous} next={next} />
 
       {lightboxIndex !== null && createPortal(
-        <div className="lightbox" onClick={() => { if (!isSwiping) setLightboxIndex(null) }}>
-          {lightboxIndex > 0 && (
-            <button className="lightbox-nav prev" onClick={goToPrevImage} aria-label={t('projectDetail.prevImage')}>
-              <LuChevronLeft />
-            </button>
-          )}
+        <div
+          ref={lightboxRef}
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={project.title}
+          tabIndex={-1}
+          onKeyDown={handleLightboxKeyDown}
+          onClick={() => { if (!isSwiping) setLightboxIndex(null) }}
+        >
+          <button
+            className="lightbox-nav prev"
+            onClick={goToPrevImage}
+            aria-label={t('projectDetail.prevImage')}
+            aria-disabled={lightboxIndex === 0}
+          >
+            <LuChevronLeft />
+          </button>
 
           <div
             className="lightbox-viewport"
@@ -332,22 +378,34 @@ function ProjectDetail() {
             <div className="lightbox-track" style={trackStyle}>
               {project.gallery.map((image, i) => (
                 <div className="lightbox-slide" key={i}>
-                  <img
-                    src={galleryVariant(image, 'lightbox')}
-                    alt={`${project.title} - ${t('projectDetail.galleryAlt')} ${i + 1}`}
-                    className="lightbox-content"
-                  />
+                  {/* only current and adjacent slides load their image */}
+                  {Math.abs(i - lightboxIndex) <= 1 && (
+                    <img
+                      src={galleryVariant(image, 'lightbox')}
+                      alt={`${project.title} - ${t('projectDetail.galleryAlt')} ${i + 1}`}
+                      className="lightbox-content"
+                      onClick={(e) => e.stopPropagation()}
+                    />
+                  )}
                 </div>
               ))}
             </div>
           </div>
 
-          {lightboxIndex < project.gallery.length - 1 && (
-            <button className="lightbox-nav next" onClick={goToNextImage} aria-label={t('projectDetail.nextImage')}>
-              <LuChevronRight />
-            </button>
-          )}
-          <span className="lightbox-close">{t('common.close')}</span>
+          <button
+            className="lightbox-nav next"
+            onClick={goToNextImage}
+            aria-label={t('projectDetail.nextImage')}
+            aria-disabled={lightboxIndex === project.gallery.length - 1}
+          >
+            <LuChevronRight />
+          </button>
+          <button
+            className="lightbox-close"
+            onClick={(e) => { e.stopPropagation(); setLightboxIndex(null) }}
+          >
+            {t('common.close')}
+          </button>
         </div>,
         document.body
       )}
