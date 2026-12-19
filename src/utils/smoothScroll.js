@@ -20,31 +20,36 @@ function isMobileViewport() {
 }
 
 let currentAnimation = 0
+let cancelCurrent = null
 
-// While an animation runs, manual scrolling is blocked: otherwise each frame's
-// scrollTo fights the wheel/keys and the page flickers
+// The user always wins: as soon as they use the wheel, touch, keys or the scrollbar
+// the animation stops and the browser takes over. Nothing is blocked (all listeners
+// are passive), so the page never fights the user's own scrolling.
 const SCROLL_KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']
 
-function blockScrollInput(e) {
-  if (e.type === 'keydown' && !SCROLL_KEYS.includes(e.key)) return
-  e.preventDefault()
-}
-
-function lockScrollInput() {
-  // passive: false, or preventDefault is ignored on wheel/touchmove
-  window.addEventListener('wheel', blockScrollInput, { passive: false })
-  window.addEventListener('touchmove', blockScrollInput, { passive: false })
-  window.addEventListener('keydown', blockScrollInput)
-}
-
-function unlockScrollInput() {
-  window.removeEventListener('wheel', blockScrollInput)
-  window.removeEventListener('touchmove', blockScrollInput)
-  window.removeEventListener('keydown', blockScrollInput)
+function listenForUserScroll(onUserScroll) {
+  const onKey = (e) => {
+    if (SCROLL_KEYS.includes(e.key)) onUserScroll()
+  }
+  // Dragging the scrollbar: the press lands in the strip outside the page content
+  const onPointerDown = (e) => {
+    if (e.clientX >= document.documentElement.clientWidth) onUserScroll()
+  }
+  const opts = { passive: true }
+  window.addEventListener('wheel', onUserScroll, opts)
+  window.addEventListener('touchstart', onUserScroll, opts)
+  window.addEventListener('keydown', onKey, opts)
+  window.addEventListener('pointerdown', onPointerDown, opts)
+  return () => {
+    window.removeEventListener('wheel', onUserScroll, opts)
+    window.removeEventListener('touchstart', onUserScroll, opts)
+    window.removeEventListener('keydown', onKey, opts)
+    window.removeEventListener('pointerdown', onPointerDown, opts)
+  }
 }
 
 // Animates scroll to targetY with easing. onDone fires when the animation
-// actually finishes (never if it was replaced by a newer animation).
+// finishes or is interrupted by the user (never if replaced by a newer animation).
 export function animatedScrollTo(targetY, duration = SCROLL_DURATION, onDone) {
   const id = ++currentAnimation
   const startY = window.scrollY
@@ -56,11 +61,31 @@ export function animatedScrollTo(targetY, duration = SCROLL_DURATION, onDone) {
     return
   }
 
-  lockScrollInput()
   const startTime = performance.now()
+  let rafId = 0
+  let stopListening = () => {}
+
+  // Frees the frame callback and the input listeners
+  const release = () => {
+    cancelAnimationFrame(rafId)
+    stopListening()
+    if (cancelCurrent === release) cancelCurrent = null
+  }
+  // A newer animation replaces the running one: only release it, its onDone never fires
+  cancelCurrent?.()
+  cancelCurrent = release
+
+  const finish = () => {
+    release()
+    onDone?.()
+  }
+  // Interrupted by the user: leave the page exactly where it is
+  stopListening = listenForUserScroll(() => {
+    currentAnimation++
+    finish()
+  })
 
   function step(now) {
-    // Replaced by a newer animation: it owns the lock now
     if (id !== currentAnimation) return
 
     const elapsed = now - startTime
@@ -69,14 +94,13 @@ export function animatedScrollTo(targetY, duration = SCROLL_DURATION, onDone) {
     window.scrollTo(0, startY + diff * eased)
 
     if (progress < 1) {
-      requestAnimationFrame(step)
+      rafId = requestAnimationFrame(step)
     } else {
-      unlockScrollInput()
-      onDone?.()
+      finish()
     }
   }
 
-  requestAnimationFrame(step)
+  rafId = requestAnimationFrame(step)
 }
 
 // Scrolls to a section by id, accounting for the sticky header height.
