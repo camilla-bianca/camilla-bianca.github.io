@@ -182,6 +182,14 @@ function ProjectDetail() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [lightboxIndex, project?.gallery?.length])
 
+  // tab title follows the current project, restored on unmount
+  useEffect(() => {
+    if (!project) return
+    const previousTitle = document.title
+    document.title = `${project.title} · Camilla Bianca`
+    return () => { document.title = previousTitle }
+  }, [project])
+
   const isMobile = useMediaQuery('(max-width: 640px)')
   const [headerInnerRef, headerHeight] = useElementHeight()
 
