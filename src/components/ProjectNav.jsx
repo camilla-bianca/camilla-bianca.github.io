@@ -10,7 +10,7 @@ function ProjectNav({ previous, next }) {
     <div className="project-nav-fixed">
       <div className="project-nav-fixed-inner">
         {previous ? (
-          <Link to={`/progetti/${previous.slug}`} className="nav-link prev link-accent">
+          <Link to={`/projects/${previous.slug}`} className="nav-link prev link-accent">
             <span className="nav-label">
               <PiArrowLeftBold className="nav-arrow" aria-hidden="true" />
               {t('projectNav.previous')}
@@ -19,7 +19,7 @@ function ProjectNav({ previous, next }) {
           </Link>
         ) : <span></span>}
         {next && (
-          <Link to={`/progetti/${next.slug}`} className="nav-link next link-accent">
+          <Link to={`/projects/${next.slug}`} className="nav-link next link-accent">
             <span className="nav-label">
               {t('projectNav.next')}
               <PiArrowRightBold className="nav-arrow" aria-hidden="true" />

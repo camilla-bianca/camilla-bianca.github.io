@@ -38,7 +38,7 @@
       // Decode the path 404.html packed into the query string
       // and restore it as a real URL BEFORE React Router mounts,
       // so React Router sees the correct path right away
-      // (e.g. /progetti/nome-progetto instead of /?/progetti/nome-progetto)
+      // (e.g. /projects/project-name instead of /?/projects/project-name)
       (function(l) {
         if (l.search[1] === '/') {
           var decoded = l.search.slice(1).split('&').map(function(s) {

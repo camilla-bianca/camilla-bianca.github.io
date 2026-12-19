@@ -50,7 +50,7 @@ function ProjectCard({ project, staggerIndex = 0, peek = false, onPeekClick }) {
       style={{ '--stagger-index': staggerIndex }}
     >
     <Link
-      to={`/progetti/${project.slug}`}
+      to={`/projects/${project.slug}`}
       className="card"
       inert={peek}
       onMouseEnter={handleMouseEnter}

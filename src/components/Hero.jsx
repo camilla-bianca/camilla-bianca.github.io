@@ -67,7 +67,7 @@ function Hero() {
             />
             <RollButton
               as={Link}
-              to={`/progetti/${latestProject.slug}`}
+              to={`/projects/${latestProject.slug}`}
               label={t('hero.ctaLatest')}
               onClick={() => trackEvent('click-ultimo-progetto', { slug: latestProject.slug })}
             />

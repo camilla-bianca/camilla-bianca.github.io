@@ -1,10 +1,10 @@
 // Runs after `vite build` (see the "build" script in package.json).
 //
-// The site is a single-page app: /progetti/golf-battle is not a file, so link
+// The site is a single-page app: /projects/golf-battle is not a file, so link
 // previews (LinkedIn, WhatsApp, ...) and crawlers, which do not run JavaScript,
 // only ever saw the home page tags, and GitHub Pages answered those URLs with a 404.
 //
-// For every project this writes dist/progetti/<slug>/index.html: a copy of the
+// For every project this writes dist/projects/<slug>/index.html: a copy of the
 // built dist/index.html with its own <title>, description and Open Graph tags.
 // The page is still the same React app, it just starts with the right tags.
 // It also writes dist/sitemap.xml (home + projects), so it never goes out of date.
@@ -65,7 +65,7 @@ function buildPage(template, project) {
 
   const title = `${project.title} · ${SITE_NAME}`
   const description = summarize(plainText(item.description))
-  const url = `${SITE}/progetti/${project.slug}/`
+  const url = `${SITE}/projects/${project.slug}/`
   const image = `${SITE}/og/${project.slug}.jpg`
   const imageAlt = `${project.title}: cover art`
 
@@ -84,13 +84,13 @@ function buildPage(template, project) {
 const template = await readFile(path.join(DIST, 'index.html'), 'utf8')
 
 for (const project of projects) {
-  const dir = path.join(DIST, 'progetti', project.slug)
+  const dir = path.join(DIST, 'projects', project.slug)
   await mkdir(dir, { recursive: true })
   await writeFile(path.join(dir, 'index.html'), buildPage(template, project))
 }
 
 const today = new Date().toISOString().slice(0, 10)
-const urls = [`${SITE}/`, ...projects.map((p) => `${SITE}/progetti/${p.slug}/`)]
+const urls = [`${SITE}/`, ...projects.map((p) => `${SITE}/projects/${p.slug}/`)]
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((loc) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n')}
@@ -98,4 +98,4 @@ ${urls.map((loc) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</last
 `
 await writeFile(path.join(DIST, 'sitemap.xml'), sitemap)
 
-console.log(`project pages: ${projects.length} written to dist/progetti/, sitemap.xml updated`)
+console.log(`project pages: ${projects.length} written to dist/projects/, sitemap.xml updated`)
