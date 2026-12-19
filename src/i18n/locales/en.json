@@ -106,6 +106,8 @@
     "backToHome": "Back to home",
     "prevImage": "Previous image",
     "nextImage": "Next image",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
     "galleryAlt": "image"
   },
   "projectNav": {

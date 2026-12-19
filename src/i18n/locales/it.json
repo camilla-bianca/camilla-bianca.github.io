@@ -106,6 +106,8 @@
     "backToHome": "Torna alla home",
     "prevImage": "Immagine precedente",
     "nextImage": "Immagine successiva",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci",
     "galleryAlt": "immagine"
   },
   "projectNav": {
