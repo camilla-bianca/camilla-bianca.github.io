@@ -13,6 +13,12 @@ function getInitialLanguage() {
   return browserLang.toLowerCase().startsWith('it') ? 'it' : 'en'
 }
 
+const initialLanguage = getInitialLanguage()
+
+// index.html ships lang="it": without this an English visitor keeps it until they
+// use the switch (the languageChanged listener below is registered after init)
+document.documentElement.lang = initialLanguage
+
 i18n
   .use(initReactI18next)
   .init({
@@ -20,7 +26,7 @@ i18n
       it: { translation: it },
       en: { translation: en },
     },
-    lng: getInitialLanguage(),
+    lng: initialLanguage,
     fallbackLng: 'it',
     interpolation: { escapeValue: false },
   })
