@@ -49,6 +49,20 @@ function summarize(text, max = MAX_DESCRIPTION) {
   return `${cut.slice(0, cut.lastIndexOf(' '))}…`
 }
 
+// The image shown first on the project page (see ProjectHero.jsx). Preloading it from the HTML
+// means the browser does not have to wait for the JavaScript to discover it.
+// Itch embeds show the cover instead of the poster on phones (max-width: 640px, see ProjectDetail.jsx).
+function heroPreloads(project) {
+  const link = (href, media = '') =>
+    `<link rel="preload" as="image" href="${href}" fetchpriority="high"${media ? ` media="${media}"` : ''} />`
+  const { hero } = project
+  if (hero.type === 'image') return [link(hero.src)]
+  if (hero.type === 'embed') {
+    return [link(hero.poster, '(min-width: 641px)'), link(project.cover, '(max-width: 640px)')]
+  }
+  return [link(hero.poster)]
+}
+
 const escapeHtml = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -78,6 +92,12 @@ function buildPage(template, project) {
   html = replaceTag(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escapeHtml(description)}" />`, 'og:description')
   html = replaceTag(html, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${image}" />`, 'og:image')
   html = replaceTag(html, /<meta property="og:image:alt" content="[^"]*" \/>/, `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />`, 'og:image:alt')
+  html = replaceTag(
+    html,
+    /<link rel="preload" as="image" href="[^"]*" fetchpriority="high" \/>/,
+    heroPreloads(project).join('\n    '),
+    'hero image preload',
+  )
   return html
 }
 

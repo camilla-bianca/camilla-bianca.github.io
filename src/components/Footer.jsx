@@ -17,6 +17,8 @@ function Footer() {
           src="/images/cgs/cgs_logo.png"
           alt="Cama's Game Slice"
           className="footer-logo"
+          loading="lazy"
+          decoding="async"
         />
         <span className="footer-text-right footer-group">
           {t('footer.origin')}

@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon_bracket.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- The home hero poster is the largest image on screen: start loading it right away
+         instead of waiting for the JavaScript to ask for it (project pages swap this tag, see scripts/generate-project-pages.mjs) -->
+    <link rel="preload" as="image" href="/videos/hero-poster.jpg" fetchpriority="high" />
     <title>Camilla Bianca · Game Programmer</title>
 
     <meta name="description" content="Game programmer working with Unreal Engine and Unity (C++, C#, Blueprint). Portfolio of commercial and personal projects." />
