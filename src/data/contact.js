@@ -1,7 +1,6 @@
 import { FiMail } from 'react-icons/fi'
 import { SiGithub, SiItchdotio } from 'react-icons/si'
 import { GrLinkedin } from "react-icons/gr";
-import { ImBehance2 } from "react-icons/im";
 
 export const contactInfo = [
   {
@@ -27,11 +26,5 @@ export const contactInfo = [
     value: 'camilla-bianca.itch.io',
     href: 'https://camilla-bianca.itch.io/',
     icon: SiItchdotio,
-  },
-  {
-    label: 'Behance',
-    value: 'behance.net/camilla-bianca',
-    href: 'https://www.behance.net/camilla-bianca',
-    icon: ImBehance2,
   },
 ]
