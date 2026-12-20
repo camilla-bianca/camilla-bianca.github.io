@@ -26,7 +26,6 @@
   "projects": {
     "sectionTitle": "Progetti",
     "showAll": "Mostra tutti",
-    "showLess": "Mostra meno",
     "externalLinkLabels": {
       "steam": "Guarda su Steam",
       "itch": "Guarda su itch.io",
@@ -112,8 +111,6 @@
     "backToHome": "Torna alla home",
     "prevImage": "Immagine precedente",
     "nextImage": "Immagine successiva",
-    "zoomIn": "Ingrandisci",
-    "zoomOut": "Riduci",
     "galleryAlt": "immagine"
   },
   "projectNav": {
