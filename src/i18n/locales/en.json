@@ -180,6 +180,9 @@
   "footer": {
     "origin": "formerly"
   },
+  "notFound": {
+    "message": "Page not found."
+  },
   "showreel": {
     "close": "Close",
     "title": "Showreel"

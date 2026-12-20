@@ -1,0 +1,14 @@
+/* Same width and side padding as the header, so the page lines up with it */
+.not-found {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 28px;
+}
+
+.not-found-title {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
