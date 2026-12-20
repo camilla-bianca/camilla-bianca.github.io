@@ -9,7 +9,10 @@
       "about": "Chi sono",
       "contact": "Contatti"
     },
-    "openMenu": "Apri menu"
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu",
+    "switchToEn": "Passa all'inglese",
+    "switchToIt": "Passa all'italiano"
   },
   "hero": {
     "eyebrow": "Game Programmer",

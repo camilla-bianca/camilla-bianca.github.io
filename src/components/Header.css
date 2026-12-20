@@ -95,7 +95,12 @@
   border: none;
   color: var(--text-primary);
   cursor: pointer;
-  padding: 4px;
+  padding: 9px 4px 4px; /* top 9px: the icon stays where it was inside the taller button */
+  /* 44x44 touch area; the negative margin keeps the icon exactly where it was */
+  min-width: 44px;
+  min-height: 44px;
+  margin: -5.5px -7px; /* (44-33)/2 vertical, (44-30)/2 horizontal: same layout box as before */
+  place-items: start center;
 }
 
 .mobile-toggle svg {
@@ -182,6 +187,6 @@
     display: none;
   }
   .mobile-toggle {
-    display: block;
+    display: grid;
   }
 }

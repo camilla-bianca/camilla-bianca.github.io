@@ -9,7 +9,7 @@ import './LangSwitch.css'
 // jump back while the mouse is still over the button and it would look like
 // nothing happened.
 function LangSwitch() {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [locked, setLocked] = useState(false)
   const isEn = i18n.language?.startsWith('en')
 
@@ -23,6 +23,8 @@ function LangSwitch() {
     <button
       className={`lang-switch${isEn ? ' is-en' : ''}${locked ? ' is-locked' : ''}`}
       onClick={handleClick}
+      // IT/EN are only the visual labels: the name says what the click will do
+      aria-label={t(isEn ? 'header.switchToIt' : 'header.switchToEn')}
       onMouseLeave={() => setLocked(false)}
     >
       <span className="lang-switch-thumb" aria-hidden="true" />

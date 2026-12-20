@@ -116,7 +116,8 @@ function Header() {
         <button
           className="mobile-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={t('header.openMenu')}
+          aria-label={t(menuOpen ? 'header.closeMenu' : 'header.openMenu')}
+          aria-expanded={menuOpen}
         >
           {menuOpen ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
