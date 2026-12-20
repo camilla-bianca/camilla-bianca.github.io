@@ -116,34 +116,36 @@ function ProjectDetail() {
     setZoom(s, e.clientX - c.x - qx * s, e.clientY - c.y - qy * s, false)
   }
 
-  // native listener: React's onWheel is passive and cannot block the browser page zoom
+  // native listener: React's onWheel is passive and cannot block the browser page zoom.
+  // handleWheel is recreated on every render: the listener is attached once per opening
+  // and always calls the latest version through a ref.
+  const handleWheelRef = useRef(handleWheel)
+  useEffect(() => {
+    handleWheelRef.current = handleWheel
+  })
   useEffect(() => {
     const el = lightboxRef.current
     if (!isLightboxOpen || !el) return
-    el.addEventListener('wheel', handleWheel, { passive: false })
-    return () => el.removeEventListener('wheel', handleWheel)
-  })
+    const onWheel = (e) => handleWheelRef.current(e)
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }, [isLightboxOpen])
 
+  // Freeze the page behind the lightbox. The cleanup gives the page back and returns to
+  // the saved position: it must be the one doing it, because it runs before any code
+  // that could read the position back from body.style.top.
   useEffect(() => {
-    if (isLightboxOpen) {
-      const scrollY = window.scrollY
-      document.body.style.position = 'fixed'
-      document.body.style.top = `-${scrollY}px`
-      document.body.style.width = '100%'
-    } else {
-      const scrollY = document.body.style.top
-      document.body.style.position = ''
-      document.body.style.top = ''
-      document.body.style.width = ''
-      if (scrollY) {
-        window.scrollTo(0, parseInt(scrollY || '0', 10) * -1)
-      }
-    }
+    if (!isLightboxOpen) return
+    const scrollY = window.scrollY
+    document.body.style.position = 'fixed'
+    document.body.style.top = `-${scrollY}px`
+    document.body.style.width = '100%'
 
     return () => {
       document.body.style.position = ''
       document.body.style.top = ''
       document.body.style.width = ''
+      window.scrollTo({ top: scrollY, left: 0, behavior: 'instant' })
     }
   }, [isLightboxOpen])
 
