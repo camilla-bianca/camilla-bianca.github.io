@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { scrollToSection } from '../utils/smoothScroll'
 import LangSwitch from './LangSwitch'
@@ -17,6 +17,7 @@ const NAV_ITEMS = [
 function Header() {
   const { t } = useTranslation()
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
 
@@ -48,6 +49,12 @@ function Header() {
         return
       }
 
+      // At the very bottom the last section can never reach the trigger point (it is shorter than the screen): highlight it anyway
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+        setActiveSection(SECTIONS[SECTIONS.length - 1])
+        return
+      }
+
       const header = document.querySelector('.header-inner')
       const headerHeight = header ? header.offsetHeight : 0
       const triggerPoint = scrollY + headerHeight + 1
@@ -67,15 +74,24 @@ function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const linkClass = (id) => (activeSection === id ? 'active' : '')
+  // The sections only exist on the home page: elsewhere nothing is highlighted
+  const isHome = pathname === '/'
+  const linkClass = (id) => (isHome && activeSection === id ? 'active' : '')
+  const linkHref = (id) => (isHome ? `#${id}` : `/#${id}`)
 
   const handleNavClick = (id, e) => {
     if (e.metaKey || e.ctrlKey || e.button === 1) return
 
     e.preventDefault()
-    setActiveSection(id)
     setMenuOpen(false)
 
+    // Not on the home page (e.g. a page that does not exist): go there, ScrollToTop then reaches the section
+    if (!isHome) {
+      navigate(`/#${id}`)
+      return
+    }
+
+    setActiveSection(id)
     window.history.pushState(null, '', `#${id}`)
 
     isClickScrolling.current = true
@@ -103,7 +119,7 @@ function Header() {
           {NAV_ITEMS.map(({ id, labelKey }) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={linkHref(id)}
               className={linkClass(id)}
               onClick={(e) => handleNavClick(id, e)}
             >
@@ -138,7 +154,7 @@ function Header() {
         {NAV_ITEMS.map(({ id, labelKey }) => (
           <a
             key={id}
-            href={`#${id}`}
+            href={linkHref(id)}
             className={linkClass(id)}
             onClick={(e) => handleNavClick(id, e)}
           >
