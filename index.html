@@ -26,6 +26,37 @@
     <meta property="og:image:alt" content="Camilla Bianca, game programmer: portfolio preview" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- Structured data for search engines: who the site belongs to. Only public information;
+         keep the profile links in sync with src/data/contact.js -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://camilla-bianca.github.io/#website",
+          "url": "https://camilla-bianca.github.io/",
+          "name": "Camilla Bianca · Game Programmer",
+          "inLanguage": ["it", "en"],
+          "publisher": { "@id": "https://camilla-bianca.github.io/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://camilla-bianca.github.io/#person",
+          "name": "Camilla Bianca",
+          "jobTitle": "Game Programmer",
+          "url": "https://camilla-bianca.github.io/",
+          "knowsAbout": ["Unreal Engine", "Unity", "C++", "C#", "Blueprint"],
+          "sameAs": [
+            "https://www.linkedin.com/in/camilla-bianca/",
+            "https://github.com/camilla-bianca",
+            "https://camilla-bianca.itch.io/"
+          ]
+        }
+      ]
+    }
+    </script>
+
     <!-- Umami Cloud Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="3cfa14ae-9889-45ab-8faa-72e2e1be78d5"></script>
     <!-- Cloudflare Web Analytics -->
