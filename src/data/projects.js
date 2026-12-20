@@ -166,12 +166,9 @@ export const projects = [
     gallery: [
       '/images/projects/af/img-1.jpg',
       '/images/projects/af/img-2.jpg',
-      '/images/projects/af/img-3.jpg',
-      '/images/projects/af/img-4.jpg',
       '/images/projects/af/img-5.jpg',
       '/images/projects/af/img-6.jpg',
       '/images/projects/af/img-7.jpg',
-      '/images/projects/af/img-8.jpg',
       '/images/projects/af/img-9.jpg',
       '/images/projects/af/img-10.jpg',
       '/images/projects/af/img-11.jpg',
@@ -193,7 +190,6 @@ export const projects = [
     cover: '/images/projects/gbnd/cover.jpg',
     preview: '/videos/previews/preview-gbnd.mp4',
     gallery: [
-      '/images/projects/gbnd/img-1.jpg',
       '/images/projects/gbnd/img-2.jpg',
       '/images/projects/gbnd/img-3.jpg',
       '/images/projects/gbnd/img-4.jpg',
