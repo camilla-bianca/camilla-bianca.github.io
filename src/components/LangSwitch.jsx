@@ -23,12 +23,12 @@ function LangSwitch() {
     <button
       className={`lang-switch${isEn ? ' is-en' : ''}${locked ? ' is-locked' : ''}`}
       onClick={handleClick}
-      // IT/EN are only the visual labels: the name says what the click will do
-      aria-label={t(isEn ? 'header.switchToIt' : 'header.switchToEn')}
+      // The name starts with the visible text (IT EN) and then says what the click will do
+      aria-label={`IT EN, ${t(isEn ? 'header.switchToIt' : 'header.switchToEn')}`}
       onMouseLeave={() => setLocked(false)}
     >
       <span className="lang-switch-thumb" aria-hidden="true" />
-      <span className="lang-switch-it">IT</span>
+      <span className="lang-switch-it">IT</span>{' '}
       <span className="lang-switch-en">EN</span>
     </button>
   )

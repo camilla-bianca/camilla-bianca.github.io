@@ -30,7 +30,7 @@ function SkillTag({ item, index }) {
       style={{ '--stagger-index': index % 6 }}
     >
       <span className="skill-icon-badge">
-        <Icon size={item.size || 20} />
+        <Icon size={item.size || 20} aria-hidden="true" />
       </span>
       {item.label}
     </span>
