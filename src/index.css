@@ -1,3 +1,9 @@
+/* Fonts served from this site (no Google Fonts request). The "latin" subset covers
+   Italian and English, accents included. These files have no unicode-range, so adding
+   latin-ext too would make the browser download it on every visit. */
+@import '@fontsource/fraunces/latin-500.css';
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-500.css';
 @import './styles/theme.css';
 
 * {
