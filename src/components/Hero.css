@@ -18,6 +18,8 @@
   object-position: top 20%;
   mask-image: linear-gradient(to right, transparent 0%, black 25%, black 75%, transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%, black 75%, transparent 100%);
+  /* Same poster behind the video, to avoid a black flash before the first frame */
+  background: url('/videos/hero-poster.jpg') center / cover no-repeat;
 }
 
 @media (max-width: 640px) {

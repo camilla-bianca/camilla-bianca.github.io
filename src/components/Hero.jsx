@@ -33,9 +33,13 @@ function Hero() {
     video.defaultMuted = true
   }, [])
 
-  // If the setting is turned on while the page is open
+  // Autoplay from JS: with the autoPlay attribute iOS draws its own play button when blocked.
+  // Must run after the effect above, which mutes the video.
   useEffect(() => {
-    if (reduceMotion) videoRef.current?.pause()
+    const video = videoRef.current
+    if (!video) return
+    if (reduceMotion) video.pause()
+    else video.play().catch(() => {})
   }, [reduceMotion])
 
   const togglePlayback = () => {
@@ -54,7 +58,6 @@ function Hero() {
         className="hero-bg"
         src="/videos/video-hero.mp4"
         poster="/videos/hero-poster.jpg"
-        autoPlay={!reduceMotion}
         preload={reduceMotion ? 'none' : 'auto'}
         muted
         loop
